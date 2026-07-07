@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workflow Automation Blueprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --surface:rgba(255,255,255,.92);
+      --text:#102033;
+      --muted:#5e6b79;
+      --line:#dce4ee;
+      --navy:#102a4a;
+      --navy-2:#16385f;
+      --green:#17a36b;
+      --blue:#2563eb;
+      --orange:#f97316;
+      --shadow:0 16px 40px rgba(16,32,51,.08);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34%),
+        radial-gradient(circle at top right, rgba(23,163,107,.08), transparent 28%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button,input{font:inherit}
+
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px 18px 60px;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(14px);
+      background:rgba(244,247,251,.86);
+      border-bottom:1px solid rgba(220,228,238,.8);
+      margin:0 0 20px;
+    }
+
+    .navInner{
+      max-width:1200px;
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .logo{
+      font-size:1.02rem;
+      font-weight:900;
+      letter-spacing:-.02em;
+      color:var(--navy);
+      white-space:nowrap;
+    }
+
+    .navLinks{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      gap:14px;
+    }
+
+    .navLinks a{
+      color:var(--muted);
+      font-weight:700;
+      font-size:.95rem;
+      padding:8px 10px;
+      border-radius:999px;
+      transition:.2s ease;
+    }
+
+    .navLinks a:hover{
+      color:var(--navy);
+      background:rgba(16,42,74,.06);
+    }
+
+    .hero,
+    section.pageSection,
+    footer.pageSection{
+      scroll-margin-top:92px;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.86));
+      border:1px solid rgba(220,228,238,.9);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      padding:28px;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -100px -140px auto;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(23,163,107,.16), transparent 68%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(16,42,74,.06);
+      color:var(--navy);
+      font-size:.88rem;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(2rem, 4vw, 4rem);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      color:var(--navy);
+      max-width:14ch;
+    }
+
+    h2{
+      margin:0;
+      font-size:1.45rem;
+      line-height:1.12;
+      letter-spacing:-.03em;
+      color:var(--navy);
+    }
+
+    h3{
+      margin:0;
+      font-size:1.06rem;
+      line-height:1.2;
+      letter-spacing:-.02em;
+      color:var(--navy);
+    }
+
+    p{margin:0;color:var(--muted)}
+
+    .subtitle{
+      margin:16px 0 0;
+      max-width:72ch;
+      color:var(--muted);
+      font-size:1.03rem;
+    }
+
+    .heroActions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+      position:relative;
+      z-index:1;
+    }
+
+    .btn{
+      border:0;
+      border-radius:16px;
+      padding:13px 18px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      white-space:nowrap;
+    }
+
+    .btnPrimary{background:var(--navy);color:#fff}
+    .btnPrimary:hover{transform:translateY(-1px);background:var(--navy-2)}
+    .btnSecondary{background:#fff;border:1px solid var(--line);color:var(--navy)}
+    .btnSecondary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(16,32,51,.06)}
+    .btnGreen{background:linear-gradient(135deg,var(--green),#1fa56d);color:#fff}
+    .btnGreen:hover{transform:translateY(-1px)}
+
+    .heroMeta{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      margin-top:22px;
+      max-width:760px;
+      position:relative;
+      z-index:1;
+    }
+
+    .metric{
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px 16px;
+      transition:.2s ease;
+    }
+
+    .metric:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,32,51,.08)}
+
+    .metric strong{
+      display:block;
+      font-size:1.35rem;
+      color:var(--navy);
+      margin-bottom:4px;
+    }
+
+    .metric span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    section.pageSection,
+    footer.pageSection{
+      margin-top:18px;
+      background:rgba(255,255,255,.36);
+      border:1px solid rgba(220,228,238,.5);
+      border-radius:30px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .sectionHead{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:18px;
+      margin:2px 4px 14px;
+      padding-bottom:4px;
+    }
+
+    .sectionHead p{
+      margin-top:6px;
+      max-width:72ch;
+      font-size:.96rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+    }
+
+    .grid.two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    .grid.four{grid-template-columns:repeat(4, minmax(0, 1fr))}
+
+    .card{
+      background:var(--surface);
+      border:1px solid rgba(220,228,238,.95);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-height:100%;
+      transition:.2s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 20px 44px rgba(16,32,51,.1);
+    }
+
+    .cardTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:.76rem;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--green);
+      background:rgba(23,163,107,.1);
+      border-radius:999px;
+      padding:7px 10px;
+      white-space:nowrap;
+    }
+
+    .desc{font-size:.96rem}
+
+    .list{
+      margin:0;
+      padding-left:20px;
+      color:var(--muted);
+      line-height:1.9;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--navy);
+      border-radius:999px;
+      padding:9px 12px;
+      font-weight:800;
+      font-size:.88rem;
+      transition:.2s ease;
+    }
+
+    .chip:hover{transform:translateY(-1px)}
+
+    .workflow{
+      display:grid;
+      grid-template-columns:repeat(5, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .step{
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px;
+      text-align:center;
+      box-shadow:var(--shadow);
+      transition:.2s ease;
+    }
+
+    .step:hover{transform:translateY(-2px)}
+
+    .step-number{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      background:var(--blue);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      margin:0 auto 12px;
+    }
+
+    .step p{font-size:.94rem}
+
+    .quote{
+      background:#fff;
+      border:1px solid var(--line);
+      border-left:5px solid var(--blue);
+      border-radius:18px;
+      padding:18px;
+      color:var(--text);
+      white-space:pre-wrap;
+      line-height:1.8;
+      font-size:.98rem;
+    }
+
+    .quote.soft{
+      background:#f8fafc;
+      border-left-color:var(--orange);
+    }
+
+    .actionsBar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .inputs{
+      display:grid;
+      gap:14px;
+      max-width:420px;
+    }
+
+    label{
+      font-size:.92rem;
+      color:var(--navy);
+      font-weight:800;
+    }
+
+    input{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px 16px;
+      margin-top:8px;
+      background:#fff;
+      color:var(--text);
+      outline:none;
+    }
+
+    input:focus{
+      border-color:rgba(37,99,235,.55);
+      box-shadow:0 0 0 4px rgba(37,99,235,.12);
+    }
+
+    .resultBox{
+      display:none;
+      margin-top:18px;
+      padding:18px;
+      border-radius:18px;
+      background:#eff6ff;
+      border:1px solid rgba(37,99,235,.14);
+      color:var(--navy);
+      font-weight:700;
+      line-height:1.8;
+    }
+
+    .deploymentGrid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:14px;
+      text-align:center;
+    }
+
+    .deploymentGrid > div{
+      padding:4px 6px;
+    }
+
+    .footer{
+      margin-top:20px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .centered{ text-align:center }
+
+    .downloadWrap{
+      text-align:center;
+      max-width:800px;
+      margin:0 auto;
+    }
+
+    .miniNote{
+      margin-top:10px;
+      font-size:.92rem;
+      color:var(--muted);
+    }
+
+    .subtlePanel{
+      margin-top:10px;
+      padding:18px;
+      border-radius:18px;
+      border:1px solid rgba(249,115,22,.14);
+      background:#fff7ed;
+    }
+
+    @media (max-width: 1100px){
+      .workflow{grid-template-columns:repeat(3, minmax(0, 1fr))}
+      .grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+      .grid.four{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    }
+
+    @media (max-width: 720px){
+      .navInner{flex-direction:column; align-items:flex-start}
+      .navLinks{justify-content:flex-start}
+      .hero, section.pageSection, footer.pageSection{padding:18px; border-radius:24px}
+      .grid, .grid.two, .grid.four{grid-template-columns:1fr}
+      .workflow{grid-template-columns:1fr}
+      .heroMeta{grid-template-columns:1fr}
+      .sectionHead{flex-direction:column; align-items:flex-start}
+      .actionsBar{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="navInner">
+      <div class="logo">AI Workflow Blueprint</div>
+      <div class="navLinks">
+        <a href="#about">About</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#prompt">Prompt</a>
+        <a href="#roi">ROI</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">AI Workflow Automation Blueprint</div>
+      <h1>Ops Accelerator: Smart Triage & Invoice Resolution System</h1>
+      <p class="subtitle">
+        An AI-powered workflow that automatically triages customer enquiries, retrieves live invoice and shipment data, drafts professional responses, and alerts the operations team only when human intervention is required.
+      </p>
+
+      <div class="heroActions">
+        <a href="#workflow" class="btn btnPrimary">Explore Workflow</a>
+        <a href="#prompt" class="btn btnSecondary">View AI Prompt</a>
+      </div>
+
+      <div class="heroMeta">
+        <div class="metric">
+          <strong>5</strong>
+          <span>workflow stages</span>
+        </div>
+        <div class="metric">
+          <strong>1</strong>
+          <span>draft created automatically</span>
+        </div>
+        <div class="metric">
+          <strong>2 hrs</strong>
+          <span>time saved daily</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>About this Workflow</h2>
+          <p>Client context, project objective, and business value for the automation.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Client</h3>
+          <p class="desc"><strong>Daniel Reyes</strong> owns a growing B2B logistics company with 10–15 employees. His team spends considerable time responding to invoice enquiries, shipment requests, and payment follow-ups.</p>
+        </div>
+        <div class="card">
+          <h3>Objective</h3>
+          <p class="desc">Reduce repetitive administrative work by using AI to analyse incoming emails, retrieve live operational data, generate concise responses, and prepare Gmail drafts for quick approval.</p>
+        </div>
+        <div class="card">
+          <h3>Business Value</h3>
+          <p class="desc">Improve customer response times, standardise communication quality, minimise manual work, and free employees to focus on business growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Workflow Overview</h2>
+          <p>The automation follows five simple steps from receiving an enquiry to preparing a response for human approval.</p>
+        </div>
+      </div>
+
+      <div class="workflow">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Email Trigger</h3>
+          <p>Detect invoice, payment or shipment enquiries.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Retrieve Data</h3>
+          <p>Read customer information from Google Sheets.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>AI Analysis</h3>
+          <p>Generate an accurate and concise response.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Create Draft</h3>
+          <p>Prepare a Gmail draft automatically.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <h3>Human Review</h3>
+          <p>Approve and send in seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Workflow Details</h2>
+          <p>Keywords that start the workflow and the data required to generate a response.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Workflow Trigger</h3>
+          <p class="desc">The automation starts whenever a B2B client email contains one or more of the following keywords:</p>
+          <div class="chips" style="margin-top:8px;">
+            <span class="chip">Invoice</span>
+            <span class="chip">Payment</span>
+            <span class="chip">Overdue</span>
+            <span class="chip">Where is my delivery?</span>
+            <span class="chip">Status Update</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Workflow Inputs</h3>
+          <ul class="list">
+            <li>Incoming Gmail message</li>
+            <li>Client name & company</li>
+            <li>Invoice status from Google Sheets</li>
+            <li>Shipment tracking information</li>
+            <li>Payment status</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Current Process vs AI Workflow</h2>
+          <p>A side-by-side comparison of manual handling versus the automated approach.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Current Manual Process</h3>
+          <p class="desc">An employee opens the email, searches the Google Sheet for invoice or shipment details, drafts a response manually, and records the follow-up.</p>
+          <div>
+            <p><strong>Average handling time</strong></p>
+            <h2 style="color:var(--blue);margin-top:6px;">10–15 Minutes</h2>
+            <p>per customer email</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI-Powered Workflow</h3>
+          <p class="desc">The AI reads the enquiry, retrieves operational data, drafts a professional response, and prepares a Gmail draft ready for human review.</p>
+          <div>
+            <p><strong>Human responsibility</strong></p>
+            <h2 style="color:#16A34A;margin-top:6px;">Review & Send</h2>
+            <p>Less than one minute</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prompt" class="pageSection">
+      <div class="card">
+        <div class="actionsBar">
+          <h2>AI System Prompt</h2>
+          <button class="btn btnPrimary" onclick="copyPrompt()">Copy Prompt</button>
+        </div>
+        <div class="quote" id="systemPrompt">You are an operations assistant for Daniel's B2B logistics company.
+
+Analyse the incoming client email together with the latest payment status and shipment information.
+
+Draft a professional response that is clear, concise and action-oriented.
+
+Keep paragraphs short.
+
+Avoid unnecessary explanations.
+
+If an invoice is overdue, state the outstanding amount politely and provide the payment link.
+
+If the customer requests shipment information, provide the latest tracking update together with the next expected action.
+
+Always write in a friendly, confident and professional tone.</div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Example AI Response</h2>
+          <p>A sample email draft produced by the workflow.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="quote">Subject: Update on Invoice #102
+
+Hi Sarah,
+
+Thank you for reaching out.
+
+We've reviewed your account and can confirm that Invoice #102 has an outstanding balance of $2,450.
+
+You can complete payment using the secure payment link below.
+
+Once payment has been received, we'll immediately release your shipment.
+
+If you need another copy of the invoice, simply let us know.
+
+Kind regards,
+
+Daniel's Operations Team</div>
+      </div>
+    </section>
+
+    <section id="roi" class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Business Impact</h2>
+          <p>The automation significantly reduces repetitive administrative work while improving customer response times and communication quality.</p>
+        </div>
+      </div>
+
+      <div class="grid four" style="margin-top:8px;">
+        <div class="metric">
+          <strong>2.5 hrs</strong>
+          <span>Average time spent daily before automation</span>
+        </div>
+        <div class="metric">
+          <strong>30 min</strong>
+          <span>Average daily review time after automation</span>
+        </div>
+        <div class="metric">
+          <strong>2 hrs</strong>
+          <span>Time saved every business day</span>
+        </div>
+        <div class="metric">
+          <strong>10 hrs</strong>
+          <span>Estimated hours saved each work week</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="card">
+        <h2>ROI Calculator</h2>
+        <p class="desc">Estimate the monthly value of automating customer follow-ups based on your team's hourly cost.</p>
+
+        <div class="inputs" style="margin-top:10px;">
+          <label>
+            Average Hourly Wage ($)
+            <input type="number" id="hourly" value="25">
+          </label>
+          <label>
+            Working Days per Month
+            <input type="number" id="days" value="22">
+          </label>
+        </div>
+
+        <button class="btn btnPrimary" style="margin-top:4px; width:fit-content;" onclick="calculateROI()">Calculate Savings</button>
+
+        <div id="roiResult" class="resultBox"></div>
+      </div>
+    </section>
+
+    <section id="tools" class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Technology Stack</h2>
+          <p>The tools used to power the automation and keep the workflow human-approved.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card"><h3>Zapier / Make</h3><p class="desc">Connects Gmail, Google Sheets and AI into one automated workflow without custom development.</p></div>
+        <div class="card"><h3>Google Sheets</h3><p class="desc">Stores live invoice information, shipment tracking and payment status used by the AI workflow.</p></div>
+        <div class="card"><h3>OpenAI GPT-4o</h3><p class="desc">Analyses customer emails and produces concise, context-aware draft responses.</p></div>
+        <div class="card"><h3>Gmail</h3><p class="desc">Creates a draft response that is ready for quick review and approval.</p></div>
+        <div class="card"><h3>WhatsApp Business</h3><p class="desc">Sends alerts only when manual intervention or business decisions are required.</p></div>
+        <div class="card"><h3>Human Review</h3><p class="desc">A team member performs a final review before sending the response to the client.</p></div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Expected Outputs</h2>
+          <p>What the automation produces after each email is processed.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Gmail Output</h3>
+          <p class="desc">A professionally formatted draft response is automatically created inside Gmail, allowing the operations team to review and send it in seconds.</p>
+        </div>
+        <div class="card">
+          <h3>Operations Notification</h3>
+          <p class="desc">Only high-priority situations generate an internal alert, such as invoice disputes or delivery exceptions.</p>
+          <div class="subtlePanel">
+            <strong>Example Alert</strong>
+            <p style="margin-top:10px;">Client ABC is disputing Invoice #102.
+
+A draft response has already been prepared and requires your review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Business Benefits</h2>
+          <p>Before automation versus after automation.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Before Automation</h3>
+          <ul class="list">
+            <li>Manual inbox monitoring</li>
+            <li>Repeated spreadsheet searches</li>
+            <li>Responses written from scratch</li>
+            <li>Slow turnaround times</li>
+            <li>High administrative workload</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>After Automation</h3>
+          <ul class="list">
+            <li>Automatic email classification</li>
+            <li>Instant invoice lookup</li>
+            <li>AI-generated draft responses</li>
+            <li>Consistent communication quality</li>
+            <li>Employees focus on higher-value work</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="deployment" class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Implementation Roadmap</h2>
+          <p>The following roadmap outlines how the workflow can be implemented using modern automation tools while keeping a human in control of customer communications.</p>
+        </div>
+      </div>
+
+      <div class="workflow">
+        <div class="step"><div class="step-number">1</div><h3>Receive Email</h3><p>Gmail detects a client enquiry and triggers the automation.</p></div>
+        <div class="step"><div class="step-number">2</div><h3>Retrieve Data</h3><p>Google Sheets provides invoice, payment and shipment information.</p></div>
+        <div class="step"><div class="step-number">3</div><h3>Generate Response</h3><p>OpenAI drafts a concise reply using the predefined system prompt.</p></div>
+        <div class="step"><div class="step-number">4</div><h3>Create Draft</h3><p>A Gmail draft is created automatically for review.</p></div>
+        <div class="step"><div class="step-number">5</div><h3>Notify Team</h3><p>Only high-priority cases generate a WhatsApp or Slack notification.</p></div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Deployment Architecture</h2>
+          <p>A simple flow from email intake to internal alerts and draft creation.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="deploymentGrid">
+          <div><h3>Gmail</h3><p>Receives client enquiry</p></div>
+          <div><h3>Zapier / Make</h3><p>Automates workflow</p></div>
+          <div><h3>Google Sheets</h3><p>Provides live operational data</p></div>
+          <div><h3>OpenAI GPT-4o</h3><p>Generates the response</p></div>
+          <div><h3>Gmail Draft</h3><p>Prepared for approval</p></div>
+          <div><h3>Slack / WhatsApp</h3><p>Alerts only when needed</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pageSection">
+      <div class="sectionHead">
+        <div>
+          <h2>Project Summary</h2>
+          <p>A quick recap of the challenge, solution, and business outcome.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card"><h3>Challenge</h3><p class="desc">The operations team spends significant time searching spreadsheets, checking invoices and writing repetitive client responses.</p></div>
+        <div class="card"><h3>Solution</h3><p class="desc">An AI assistant automatically analyses customer emails, retrieves business data and drafts professional responses while keeping a human responsible for final approval.</p></div>
+        <div class="card"><h3>Business Outcome</h3><p class="desc">Approximately two hours are saved every working day, allowing employees to focus on customer relationships and business growth rather than repetitive administrative tasks.</p></div>
+      </div>
+    </section>
+
+    <section class="pageSection centered">
+      <div class="downloadWrap">
+        <h2>Download Workflow Blueprint</h2>
+        <p class="subtitle" style="margin-left:auto;margin-right:auto;">In a production environment, this button would download a Make.com or Zapier workflow blueprint together with implementation documentation.</p>
+        <div style="margin-top:18px;">
+          <a href="#" class="btn btnGreen" onclick="downloadBlueprint();return false;">Download Blueprint</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="pageSection">
+      <div class="card" style="text-align:center;">
+        <h2>Project Information</h2>
+        <p><strong>Workflow:</strong> Automated Client Follow-Ups & Invoice Dispute Resolution</p>
+        <p><strong>Prepared By:</strong> Linnet Wangechi Njoroge</p>
+        <p class="desc">This prototype demonstrates how AI can automate repetitive operational workflows using Gmail, Google Sheets, OpenAI GPT-4o and Zapier or Make.com while maintaining human oversight for quality assurance.</p>
+      </div>
+    </section>
+
+    <footer class="pageSection" style="padding:22px; margin-top:18px;">
+      <div class="footer">
+        <h3 style="color:var(--navy); margin-bottom:10px;">AI Workflow Automation Blueprint</h3>
+        <p>Built as a demonstration of AI-powered workflow automation for business operations.</p>
+        <p style="margin-top:10px;">Technology Stack</p>
+        <p>OpenAI GPT-4o • Zapier • Make.com • Google Sheets • Gmail • WhatsApp Business API</p>
+        <p style="margin-top:10px; opacity:.8;">© 2026 Linnet Wangechi Njoroge. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function copyPrompt(){
+      const text = document.getElementById("systemPrompt").innerText;
+      navigator.clipboard.writeText(text);
+      const button = document.querySelector("#prompt .btnPrimary");
+      const original = button.innerHTML;
+      button.innerHTML = "Copied ✓";
+      setTimeout(function(){
+        button.innerHTML = original;
+      }, 2000);
+    }
+
+    function calculateROI(){
+      const hourly = parseFloat(document.getElementById("hourly").value) || 0;
+      const days = parseFloat(document.getElementById("days").value) || 0;
+      const hoursSavedPerDay = 2;
+      const monthlySavings = hourly * hoursSavedPerDay * days;
+      const annualSavings = monthlySavings * 12;
+      const result = document.getElementById("roiResult");
+      result.style.display = "block";
+      result.innerHTML =
+        "<strong>Estimated Monthly Savings:</strong> $" +
+        monthlySavings.toLocaleString(undefined, { maximumFractionDigits: 2 }) +
+        "<br><br><strong>Estimated Annual Savings:</strong> $" +
+        annualSavings.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    }
+
+    function downloadBlueprint(){
+      alert(
+        "This is a demonstration prototype.\n\nA production version would download a Make.com or Zapier workflow blueprint together with setup instructions."
+      );
+    }
+  </script>
+</body>
+</html>
